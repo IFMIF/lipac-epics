@@ -18,15 +18,21 @@ apt -y install \
 	g++ \
 	git \
 	make \
-        libreadline-dev \
-        libtirpc-dev \
+	pkg-config \
+	perl-modules-5.40 \
+	re2c \
+	rpcsvc-proto \
+	doxygen \
+	xz-utils \
+	libevent-dev \
+	libexpat1-dev \
+	libopen62541-1.4-dev \
+	libopen62541-1.4-tools \
+	libpcre2-dev \
+	libreadline-dev \
+	libssl-dev \
+	libtirpc-dev \
 	libusb-1.0-0 \
 	libusb-1.0-0-dev \
-	libevent-dev \
-	perl-modules-5.40 \
-        re2c \
-	rpcsvc-proto \
-        doxygen \
-	xz-utils \
 	libxml2-dev \
-	libssl-dev
+	zlib1g-dev

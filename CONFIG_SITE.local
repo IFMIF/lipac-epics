@@ -10,14 +10,14 @@ undefine PCRE
 # Enable PCRE for extensions/ca-gateway
 USE_PCRE2=YES
 
-# Path to the Open62541 C++ installation, for support/opcua
-OPEN62541=/opt/open62541
-OPEN62541_DEPLOY_MODE = PROVIDED
-OPEN62541_LIB_DIR = $(OPEN62541)/lib
-OPEN62541_SHRLIB_DIR = $(OPEN62541_LIB_DIR)
+# Enable system-provided open62541-1.4, for support/opcua
+OPEN62541 = /usr/
+OPEN62541_DEPLOY_MODE = SYSTEM
 OPEN62541_USE_CRYPTO = YES
+OPEN62541_USE_XMLPARSER = YES
+#USR_SYS_LIBS += open62541
 
-# Build static libraries, but not static binaries
+# Fully static build
 SHARED_LIBRARIES=NO
 ENABLE_STATIC=YES
 STATIC_BUILD=YES

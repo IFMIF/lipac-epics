@@ -11,22 +11,24 @@ RUN apt update && apt upgrade -y && apt install -y \
 	g++ \
 	git \
 	make \
-	libreadline-dev \
-	libtirpc-dev \
-	libusb-1.0-0 \
-	libusb-1.0-0-dev \
-	libevent-dev \
+	pkg-config \
 	perl-modules-5.40 \
 	re2c \
 	rpcsvc-proto \
 	doxygen \
 	xz-utils \
-	libxml2-dev \
-	libssl-dev \
+	libevent-dev \
 	libexpat1-dev \
-	zlib1g-dev \
+	libopen62541-1.4-dev \
+	libopen62541-1.4-tools \
 	libpcre2-dev \
-	pkg-config
+	libreadline-dev \
+	libssl-dev \
+	libtirpc-dev \
+	libusb-1.0-0 \
+	libusb-1.0-0-dev \
+	libxml2-dev \
+	zlib1g-dev
 
 # -----------------------------------------------------------------------------
 # EPICS 7.0 distribution for LIPAc
@@ -39,14 +41,12 @@ FROM base AS build
 COPY . /work
 WORKDIR /work
 
-# Unpack the external dependencies
-RUN mkdir -p /opt/
-RUN tar -xJf ./deps/open62541-v1.3.15.tar.xz -C /opt/
-RUN ln -s /usr/include/libxml2/libxml /usr/include/
-
 # Git submodules are a bit tricky and sometimes become desynchronized.
 # To prevent issues, we forcefully clone/update the submodules.
 RUN ./update_submodules.sh
+
+# Ugly hack to fix compilation problems with areaDetector
+RUN ln -s /usr/include/libxml2/libxml /usr/include/
 
 # Compile EPICS.
 RUN mkdir -p /opt/epics-7.0
